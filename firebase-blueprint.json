@@ -1,0 +1,155 @@
+{
+  "projectInfo": {
+    "name": "TreinoMe",
+    "description": "Fitness training platform for personal trainers and students",
+    "auth": {
+      "providers": ["email"]
+    }
+  },
+  "schema": {
+    "users": {
+      "type": "collection",
+      "description": "User profiles (admin and students)",
+      "fields": {
+        "role": { "type": "string", "description": "'admin' or 'student'" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string", "optional": true },
+        "createdAt": { "type": "timestamp" }
+      }
+    },
+    "students": {
+      "type": "collection",
+      "description": "Detailed student profiles",
+      "fields": {
+        "personalId": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "gender": { "type": "string" },
+        "height": { "type": "number" },
+        "initialWeight": { "type": "number" },
+        "status": { "type": "string", "description": "'active', 'inactive', 'pending'" },
+        "objective": { "type": "string" },
+        "level": { "type": "string", "description": "'INICIANTE', 'INTERMEDIÁRIO', 'AVANÇADO'" },
+        "startDate": { "type": "timestamp", "optional": true },
+        "updatedAt": { "type": "timestamp" }
+      }
+    },
+    "assessments": {
+      "type": "collection",
+      "description": "Student initial assessments",
+      "fields": {
+        "studentId": { "type": "string" },
+        "personalId": { "type": "string" },
+        "objective": { "type": "string" },
+        "experience": { "type": "string" },
+        "daysPerWeek": { "type": "number" },
+        "timePerWorkout": { "type": "number" },
+        "location": { "type": "string" },
+        "equipments": { "type": "array", "items": { "type": "string" } },
+        "limitations": { "type": "string", "optional": true },
+        "routine": { "type": "string" },
+        "priority": { "type": "string" },
+        "details": { "type": "string", "optional": true },
+        "status": { "type": "string", "description": "'pending', 'reviewed'" },
+        "createdAt": { "type": "timestamp" }
+      }
+    },
+    "exercises": {
+      "type": "collection",
+      "description": "Exercise library",
+      "fields": {
+        "personalId": { "type": "string", "description": "Admin ID or 'system'" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "primaryMuscle": { "type": "string" },
+        "secondaryMuscles": { "type": "array", "items": { "type": "string" }, "optional": true },
+        "equipment": { "type": "string", "optional": true },
+        "level": { "type": "string", "optional": true },
+        "description": { "type": "string", "optional": true },
+        "instructions": { "type": "string", "optional": true },
+        "commonErrors": { "type": "string", "optional": true },
+        "mediaUrl": { "type": "string", "optional": true },
+        "createdAt": { "type": "timestamp" }
+      }
+    },
+    "workouts": {
+      "type": "collection",
+      "description": "Workout plans",
+      "fields": {
+        "studentId": { "type": "string" },
+        "personalId": { "type": "string" },
+        "name": { "type": "string" },
+        "objective": { "type": "string" },
+        "level": { "type": "string" },
+        "frequency": { "type": "number" },
+        "status": { "type": "string", "description": "'draft', 'published'" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      }
+    },
+    "workout_days": {
+      "type": "collection",
+      "description": "Days within a workout plan (e.g., Treino A)",
+      "fields": {
+        "workoutId": { "type": "string" },
+        "name": { "type": "string" },
+        "muscleGroups": { "type": "array", "items": { "type": "string" } },
+        "order": { "type": "number" }
+      }
+    },
+    "workout_exercises": {
+      "type": "collection",
+      "description": "Exercises within a workout day",
+      "fields": {
+        "workoutDayId": { "type": "string" },
+        "exerciseId": { "type": "string" },
+        "sets": { "type": "number" },
+        "reps": { "type": "string" },
+        "rest": { "type": "number", "description": "seconds" },
+        "suggestedLoad": { "type": "string", "optional": true },
+        "observation": { "type": "string", "optional": true },
+        "order": { "type": "number" }
+      }
+    },
+    "workout_logs": {
+      "type": "collection",
+      "description": "Execution logs for a workout day",
+      "fields": {
+        "studentId": { "type": "string" },
+        "workoutId": { "type": "string" },
+        "workoutDayId": { "type": "string" },
+        "duration": { "type": "number", "optional": true },
+        "createdAt": { "type": "timestamp" },
+        "completed": { "type": "boolean" }
+      }
+    },
+    "workout_log_exercises": {
+      "type": "collection",
+      "description": "Detailed execution logs per exercise",
+      "fields": {
+        "workoutLogId": { "type": "string" },
+        "workoutExerciseId": { "type": "string" },
+        "load": { "type": "number", "optional": true },
+        "reps": { "type": "number", "optional": true },
+        "observation": { "type": "string", "optional": true },
+        "completed": { "type": "boolean" }
+      }
+    },
+    "progress": {
+      "type": "collection",
+      "description": "Student physical progress records",
+      "fields": {
+        "studentId": { "type": "string" },
+        "date": { "type": "timestamp" },
+        "weight": { "type": "number", "optional": true },
+        "chest": { "type": "number", "optional": true },
+        "arm": { "type": "number", "optional": true },
+        "waist": { "type": "number", "optional": true },
+        "hips": { "type": "number", "optional": true },
+        "thigh": { "type": "number", "optional": true },
+        "calf": { "type": "number", "optional": true },
+        "createdAt": { "type": "timestamp" }
+      }
+    }
+  }
+}

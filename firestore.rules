@@ -1,0 +1,90 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Function to check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Function to get the user's role
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    // Function to check if user is an admin
+    function isAdmin() {
+      return isAuthenticated() && getUserRole() == 'admin';
+    }
+
+    // Function to check if user is a student
+    function isStudent() {
+      return isAuthenticated() && getUserRole() == 'student';
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+      allow write: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+    }
+
+    match /students/{studentId} {
+      allow read: if isAuthenticated() && (request.auth.uid == studentId || (isAdmin() && resource.data.personalId == request.auth.uid));
+      allow create: if isAdmin();
+      allow update: if isAuthenticated() && (request.auth.uid == studentId || (isAdmin() && resource.data.personalId == request.auth.uid));
+      allow delete: if isAdmin() && resource.data.personalId == request.auth.uid;
+    }
+
+    match /assessments/{assessmentId} {
+      allow read: if isAuthenticated() && (request.auth.uid == resource.data.studentId || (isAdmin() && resource.data.personalId == request.auth.uid));
+      allow create: if isAuthenticated() && (request.auth.uid == request.resource.data.studentId || (isAdmin() && request.resource.data.personalId == request.auth.uid));
+      allow update: if isAdmin() && resource.data.personalId == request.auth.uid;
+      allow delete: if isAdmin() && resource.data.personalId == request.auth.uid;
+    }
+
+    match /exercises/{exerciseId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    match /workouts/{workoutId} {
+      allow read: if isAuthenticated() && (
+        (isStudent() && resource.data.studentId == request.auth.uid && resource.data.status == 'published') ||
+        (isAdmin() && resource.data.personalId == request.auth.uid)
+      );
+      allow write: if isAdmin() && request.resource.data.personalId == request.auth.uid;
+    }
+
+    match /workout_days/{dayId} {
+      // Allow read if the user can read the parent workout
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    match /workout_exercises/{workoutExerciseId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    match /workout_logs/{logId} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid == resource.data.studentId ||
+        isAdmin()
+      );
+      allow create: if isAuthenticated() && request.auth.uid == request.resource.data.studentId;
+      allow update: if isAuthenticated() && request.auth.uid == resource.data.studentId;
+      allow delete: if isAdmin();
+    }
+
+    match /workout_log_exercises/{logExerciseId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    match /progress/{progressId} {
+      allow read: if isAuthenticated() && (request.auth.uid == resource.data.studentId || isAdmin());
+      allow create: if isAuthenticated() && request.auth.uid == request.resource.data.studentId;
+      allow update: if isAuthenticated() && request.auth.uid == resource.data.studentId;
+      allow delete: if isAdmin();
+    }
+  }
+}

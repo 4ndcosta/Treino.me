@@ -1,0 +1,6 @@
+{
+  "name": "TREINO.ME",
+  "description": "Seu treino. Sua evolução. Plataforma Inteligente de Treinos para Alunos e Personal Trainers",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

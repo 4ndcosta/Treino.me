@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --color-zinc-950: #0A0A0A;
+  --color-lime-400: #D4FF00;
+  --color-lime-500: #D4FF00;
+  --color-lime-600: #bfe600;
+  
+  /* Flatten border radii for the sharp editorial look */
+  --radius-md: 0.125rem;
+  --radius-lg: 0.125rem;
+  --radius-xl: 0.125rem;
+  --radius-2xl: 0.125rem;
+  --radius-3xl: 0.125rem;
+  --radius-full: 0.125rem; /* Make avatars slightly rounded squares instead of circles? Or keep circles? The design uses rounded-full for some avatars, let's keep full as 9999px */
+}
+
+@theme {
+  --radius-full: 9999px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-zinc-950);
+  color: white;
+}
